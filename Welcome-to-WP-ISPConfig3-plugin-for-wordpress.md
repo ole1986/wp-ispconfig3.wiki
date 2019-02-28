@@ -1,0 +1,1 @@
+The WP ISPConfig 3 plugin allows you to create frontend/customer registration forms and backend/checkout functions to create clients, websites, and shell users directly into the [ISPConfig](http://www.ispconfig.org) Control Panel by using its REST API.
