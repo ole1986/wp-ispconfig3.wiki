@@ -27,6 +27,14 @@ The below action are available
 Below is an example plugin to take control on client update action while overwriting the client login to the current logged in user:
 
 ```php
+/*
+Plugin Name: Ispconfig client2user
+Plugin URI: https://github.com/ole1986/wp-ispconfig3
+Description: Overwrite the ISPConfig client login to the logged in WP user.
+Version: 1.0
+Author: ole1986
+License: GPL2
+*/
 add_filter('ispconfig_block_action_update_client', function($fields) {
 
     $user = wp_get_current_user();
