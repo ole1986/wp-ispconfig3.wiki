@@ -2,6 +2,6 @@ The WP ISPConfig 3 plugin allows you to create frontend/customer registration fo
 
 The below wiki pages guide you through customizing and extending using your own wordpress pluging. Please refer to the instruction from wordpress on how to Writing a Plugin before you start here.
 
-[Extending wp ispconfig3 through plugins](https://github.com/ole1986/wp-ispconfig3/wiki/Extending-wp-ispconfig3-with-custom-shortcodes)
+[Extending wp ispconfig3 with custom shortcodes](https://github.com/ole1986/wp-ispconfig3/wiki/Extending-wp-ispconfig3-with-custom-shortcodes)
 
 
