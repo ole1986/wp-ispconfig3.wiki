@@ -1,7 +1,10 @@
-Since version 1.4 we have moved the default shortcodes to Gutenberg Blocks.
-We also improve the use of custom shortcodes and renamed the 
+WP-ISPConfig3 now supports Gutenberg Blocks.
 
-**Example class for shortcode `[IspconfigShowTemplates]`**
+If you are still missing a field, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks)
+
+Or create form or information pages based on ISPConfig3 REST API data using your own shortcode.
+
+**Here an example code displaying all available client templates using `[IspconfigShowTemplates]` shortcode**
 
 ```
 /**
