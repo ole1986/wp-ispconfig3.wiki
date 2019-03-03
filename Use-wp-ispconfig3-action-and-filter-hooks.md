@@ -12,7 +12,7 @@ The file [ispconfig_wc_product_webspace.php](https://github.com/ole1986/wp-ispco
 
 ## Filter Hooks
 
-**ispconfig_block_{action}** (v1.3.6)
+**ispconfig_block_{action}** (v1.4.0)
 
 Allow a plugin to manage fields being added through wp-ispconfig3 blocks.
 The below action are available
