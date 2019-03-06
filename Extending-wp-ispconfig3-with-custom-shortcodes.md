@@ -1,10 +1,9 @@
-WP-ISPConfig3 now supports Gutenberg Blocks.
+**WP-ISPConfig3 now supports Gutenberg Blocks.**
 
 If you are still missing a field, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks)
 
-Or create form or information pages based on ISPConfig3 REST API data using your own shortcode.
-
-**Here an example code displaying all available client templates using `[IspconfigShowTemplates]` shortcode**
+You need a more advanced solution using your own shortcode while accessing the ISPConfig REST API?<br />
+Check out the below shortcode example of `[IspconfigShowTemplates]`
 
 ```
 /**
@@ -33,10 +32,17 @@ class IspconfigShowTemplates extends IspconfigAbstract
 new IspconfigShowTemplates();
 ```
 
-A more advanced example of a registration form can look the following
+The next code lines is a more advanced example of a registration form using the shortcode `[IspconfigRegisterClient ]`
 
 ```
 <?php
+/**
+ * Plugin Name: WP-ISPConfig3 Registration Form
+ * Description: Example plugin allowing a user to register an new client and website using shortcode [IspconfigRegisterClient]
+ * Version: 1.0.0
+ * Author: ole1986 <ole.k@web.de>
+ * Author URI: https://github.com/ole1986/wp-ispconfig3
+ */
 if(!defined('ABSPATH')) exit;
 
 require_once ABSPATH . '/wp-content/plugins/wp-ispconfig3/ispconfig-abstract.php';
