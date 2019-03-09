@@ -3,6 +3,7 @@
 If you are still missing a field, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks)
 
 You need a more advanced solution using your own shortcode while accessing the ISPConfig REST API?<br />
+
 Check out the below shortcode example of `[IspconfigShowTemplates]`
 
 ```
@@ -32,7 +33,7 @@ class IspconfigShowTemplates extends IspconfigAbstract
 new IspconfigShowTemplates();
 ```
 
-The next code lines is a more advanced example of a registration form using the shortcode `[IspconfigRegisterClient ]`
+The next lines of code is a more advanced example of a registration form using the shortcode `[IspconfigRegisterClient ]`
 
 ```
 <?php
