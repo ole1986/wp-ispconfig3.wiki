@@ -6,4 +6,4 @@ The below wiki pages guide you through customizing and extending using your own 
 
 [Use wp ispconfig3 action and filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks)
 
-[Upgrade Notices](https://github.com/ole1986/wp-ispconfig3/wiki/Upgrade-Notice)
+[Upgrade Notices](https://github.com/ole1986/wp-ispconfig3/wiki/Upgrade-Notices)
