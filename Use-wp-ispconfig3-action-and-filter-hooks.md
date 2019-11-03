@@ -19,8 +19,8 @@ The below action are available
 
 * `action_create_client` used to create client accounts
 * `action_create_website` used to create website base on an existing client
-* `action_create_website_new` used to create website and client
-* `action_create_mail` used to create an email acction based on an exiting client
+* `action_create_database` used to create website and client
+* `action_create_mail` used to create an email action based on an exiting client
 * `action_update_client` used to update client information
 * `action_update_client_bank` used to update client bank account details
 
