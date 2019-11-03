@@ -60,6 +60,10 @@ class IspconfigRegisterClient extends IspconfigAbstract
         if ('POST' !== $_SERVER[ 'REQUEST_METHOD' ]) {
             return;
         }
+
+        if (empty($_POST)) {
+            return;
+        }
         
         try {
             // at least chekc if the client limit template exists in ISPConfig
