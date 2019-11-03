@@ -2,7 +2,7 @@ While WP ISPConfig 3 supports Gutenberg Blocks it may be necessary to add additi
 
 If a field is not (yet) provided or is missing an important option, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks) to customize it.
 
-When a more advanced solution is required, building up a small wordpress plugin to extend the `IspconfigAbstract` can be very helpful. This allows you to control over all the ISPConfig REST API and provides a quick `[YourClass]` shortcode implementation
+When a more advanced solution is required, **building up a small Wordpress plugin** and extend the `IspconfigAbstract` can be helpful. This allows control over all the ISPConfig REST API and enables a quick access to it using `[YourClass]` shortcodes
 
 Check out the below shortcode example of `[IspconfigShowTemplates]`
 
