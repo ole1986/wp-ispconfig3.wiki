@@ -1,8 +1,8 @@
-**WP-ISPConfig3 now supports Gutenberg Blocks.**
+While WP ISPConfig 3 supports Gutenberg Blocks it may be necessary to add additional fields or functions.
 
-If you are still missing a field, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks)
+If a field is not (yet) provided or is missing an important option, check out the [supported action/filter hooks](https://github.com/ole1986/wp-ispconfig3/wiki/Use-wp-ispconfig3-action-and-filter-hooks) to customize it.
 
-You need a more advanced solution using your own shortcode while accessing the ISPConfig REST API?<br />
+When a more advanced solution is required, building up a small wordpress plugin to extend the `IspconfigAbstract` can be very helpful. This allows you to control over all the ISPConfig REST API and provides a quick `[YourClass]` shortcode implementation
 
 Check out the below shortcode example of `[IspconfigShowTemplates]`
 
@@ -33,7 +33,7 @@ class IspconfigShowTemplates extends IspconfigAbstract
 new IspconfigShowTemplates();
 ```
 
-The next lines of code is a more advanced example of a registration form using the shortcode `[IspconfigRegisterClient ]`
+The next lines is a more complex example of a registration form using the shortcode `[IspconfigRegisterClient]`
 
 ```
 <?php
@@ -44,7 +44,9 @@ The next lines of code is a more advanced example of a registration form using t
  * Author: ole1986 <ole.k@web.de>
  * Author URI: https://github.com/ole1986/wp-ispconfig3
  */
-if(!defined('ABSPATH')) exit;
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 require_once ABSPATH . '/wp-content/plugins/wp-ispconfig3/ispconfig-abstract.php';
 
@@ -86,17 +88,15 @@ class IspconfigRegisterClient extends IspconfigAbstract
                 throw new Exception('The user already exist. Please choice a different name');
             }
             
-            // add the customer
+            // add the customer and website
             $this->AddClient($opt)->AddWebsite(['domain' => $opt['domain'], 'password' => $_POST['password']]);
             
             echo "<div class='ispconfig-msg ispconfig-msg-success'>" . sprintf(__('Your account %s has been created', 'wp-ispconfig3'), $opt['username']) ."</div>";
             
-            // send confirmation mail
-            if (!empty(WPISPConfig3::$OPTIONS['confirm'])) {
-                $sent = $this->SendConfirmation($opt);
-                if ($sent) {
-                    echo "<div class='ispconfig-msg ispconfig-msg-success'>" . __('You will receive a confirmation email shortly', 'wp-ispconfig3') . "</div>";
-                }
+            // send confirmation mail to customer
+            $sent = $this->SendConfirmation($opt['email'], $opt);
+            if ($sent) {
+                echo "<div class='ispconfig-msg ispconfig-msg-success'>" . __('You will receive a confirmation email shortly', 'wp-ispconfig3') . "</div>";
             }
             
             echo "<div class='ispconfig-msg'>" . __('You can now login here', 'wp-ispconfig3') .": <a href=\"https://".$_SERVER['HTTP_HOST'].":8080/\">click</a></div>";
@@ -128,9 +128,11 @@ class IspconfigRegisterClient extends IspconfigAbstract
             
         ?>
         <div class="wrap">
-            <h2><?php if ($opt['showtitle']) {
+            <h2>
+            <?php if ($opt['showtitle']) {
                 _e($opt['title'], 'wp-ispconfig3');
-} ?></h2>
+            } ?>
+            </h2>
             <?php
                 $this->onPost();
             ?>
@@ -182,9 +184,3 @@ class IspconfigRegisterClient extends IspconfigAbstract
 
 new IspconfigRegisterClient();
 ```
-
-### Upgrade Notice (v1.3 to v1.4)
-
-* The previous shortcodes for `IspconfigRegisterClient`, `IspconfigRegisterFree` and `IspconfigRegisterCancelled` has been replaced with Gutenberg blocks and are no longer available
-* When creating custom shortcodes the class must be inherited from `IspconfigAbstract` (wp-ispconfig/ispconfig-abstract.php)
-* The use of custom shortcodes has been changed from `[Ispconfig class=<YourClassName>]` to `[YourClassName]`
