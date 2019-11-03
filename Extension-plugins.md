@@ -25,9 +25,12 @@ class IspconfigShowTemplates extends IspconfigAbstract
         // fetch all available client templates
         $templates = $this->GetClientTemplates();
         // output only the names
-        $templateNames = array_map(function($item) { return $item['template_name']; }, $templates);
-        return implode('<br />', $templateNames);
-    }   
+        $templateNames = array_map(function ($item) {
+            return $item['template_name'];
+        }, $templates);
+
+        echo implode('<br />', $templateNames);
+    }
 }
 
 new IspconfigShowTemplates();
